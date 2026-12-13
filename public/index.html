@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snack Quest — Pick Your Next Favorite Bite</title>
+    <meta
+      name="description"
+      content="Browse curated savory bites, bakery sweets, and café drinks — filter by craving or let Surprise me highlight your next snack."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E85D04'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFF8EE'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-inner">
+        <div class="brand-badge">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Snack Quest</span>
+        </div>
+        <h1 class="hero-title">Find your next favorite bite</h1>
+        <p class="hero-subtitle">
+          Explore 9 café-crafted savories, sweets, and drinks — filter by mood or tap
+          <strong>Surprise me</strong> for an instant pick.
+        </p>
+      </div>
+    </header>
+
+    <div class="container page-content">
+      <section class="controls-card" aria-label="Filter snacks and pick a surprise">
+        <div class="filter-bar" role="group" aria-label="Filter snacks by category">
+          <button
+            type="button"
+            class="filter-pill is-active"
+            data-category="all"
+            aria-pressed="true"
+          >
+            <span class="pill-label">All</span>
+            <span class="pill-count" data-count-for="all">(9)</span>
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-category="savory"
+            aria-pressed="false"
+          >
+            <span class="pill-label">Savory</span>
+            <span class="pill-count" data-count-for="savory">(3)</span>
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-category="sweet"
+            aria-pressed="false"
+          >
+            <span class="pill-label">Sweet</span>
+            <span class="pill-count" data-count-for="sweet">(3)</span>
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-category="drinks"
+            aria-pressed="false"
+          >
+            <span class="pill-label">Drinks</span>
+            <span class="pill-count" data-count-for="drinks">(3)</span>
+          </button>
+        </div>
+
+        <button type="button" id="surprise-btn" class="surprise-btn">
+          <svg
+            class="surprise-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+            <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+          </svg>
+          <span>Surprise me</span>
+        </button>
+      </section>
+
+      <section
+        id="spotlight-banner"
+        class="spotlight-banner"
+        aria-live="polite"
+        hidden
+      >
+        <div class="spotlight-body">
+          <span class="spotlight-kicker">Picked for you</span>
+          <div class="spotlight-headline">
+            <strong id="spotlight-name" class="spotlight-name"></strong>
+            <span id="spotlight-category" class="spotlight-category"></span>
+          </div>
+          <p id="spotlight-description" class="spotlight-description"></p>
+        </div>
+      </section>
+
+      <section id="error-banner" class="error-banner" role="alert" hidden>
+        <div class="error-content">
+          <h2 id="error-title" class="error-title">Couldn't load snacks</h2>
+          <p id="error-message" class="error-message"></p>
+        </div>
+        <button type="button" id="error-action-btn" class="error-action-btn">
+          Try Again
+        </button>
+      </section>
+
+      <main class="catalog-main">
+        <div id="loading-state" class="loading-state" aria-live="polite" hidden>
+          Loading fresh snacks...
+        </div>
+        <div id="snack-grid" class="snack-grid" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Snack Quest</span>
+        <span aria-hidden="true">·</span>
+        <span>Curated bites &amp; café sips</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "snack-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Snack Quest — responsive snack picker web app with immutable catalog, category filters, and non-repeating Surprise me spotlight.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
