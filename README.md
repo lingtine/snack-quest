@@ -22,6 +22,12 @@ Open `http://localhost:3000`.
 
 ## API Contract
 
+### `GET /health`
+
+Health-check endpoint for Render, Railway, and container orchestrators.
+
+- `200 OK`: returns `{ "status": "ok" }`
+
 ### `GET /get`
 
 Optional query parameter: `category` (`all`, `savory`, `sweet`, `drinks`; case-insensitive; defaults to `all`).
@@ -34,3 +40,28 @@ Optional query parameter: `category` (`all`, `savory`, `sweet`, `drinks`; case-i
 ```bash
 npm test
 ```
+
+## Deploying
+
+The server binds to `0.0.0.0` and reads `process.env.PORT` (defaulting to `3000`).
+
+### Render (Blueprint)
+
+1. Push this repository to GitHub.
+2. In the Render Dashboard, choose **New + -> Blueprint** (or **Web Service**) and select the repository.
+3. Render reads `render.yaml`, builds the `Dockerfile`, and monitors `GET /health`.
+
+### Railway
+
+1. Push this repository to GitHub.
+2. In Railway, choose **New Project -> Deploy from GitHub Repo** and select the repository.
+3. Railway automatically detects the `Dockerfile`, sets `PORT`, and exposes the service. Optionally set the healthcheck path to `/health` in Service Settings.
+
+### Docker
+
+```bash
+docker build -t snack-quest .
+docker run --rm -p 3000:3000 snack-quest
+```
+
+Open `http://localhost:3000` (or verify `http://localhost:3000/health`).

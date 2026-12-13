@@ -18,6 +18,11 @@ export function createApp() {
     next();
   });
 
+  app.get('/health', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ status: 'ok' });
+  });
+
   app.get('/get', (req, res, next) => {
     try {
       const result = querySnacks(req.query.category);

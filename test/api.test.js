@@ -31,6 +31,15 @@ describe('Snack Quest HTTP API and static assets', () => {
     }
   });
 
+  it('GET /health returns 200 JSON { status: "ok" }', async () => {
+    const res = await fetch(`${baseUrl}/health`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type') || '', /application\/json/);
+
+    const body = await res.json();
+    assert.deepEqual(body, { status: 'ok' });
+  });
+
   it('GET /get returns all 9 snacks and accurate category counts', async () => {
     const res = await fetch(`${baseUrl}/get`);
     assert.equal(res.status, 200);
